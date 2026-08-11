@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">HUSSEIN — Video Editor & Graphic Designer</title>
+<meta name="theme-color" content="#08080A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        accent: '#E6FF2E',
+        dark: '#08080A',
+        surface: '#111114',
+      },
+      fontFamily: {
+        sans: ['Inter','system-ui','sans-serif'],
+        display: ['Space Grotesk','sans-serif'],
+        mono: ['JetBrains Mono','monospace'],
+      }
+    }
+  }
+}
+</script>
+<style>
+*{scroll-behavior:smooth}
+html{overflow-x:hidden}
+body{background:#08080A;color:#fff;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:#E6FF2E;color:#000}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#08080A}
+::-webkit-scrollbar-thumb{background:#222;border-radius:999px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.hero-title{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.06em;line-height:0.82;font-weight:700}
+.grain{position:absolute;inset:0;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")}
+
+/* subtle portfolio motion */
+@keyframes nameFloat{0%,100%{transform:translateY(0);text-shadow:0 0 0 rgba(230,255,46,0)}50%{transform:translateY(-4px);text-shadow:0 0 28px rgba(230,255,46,.10)}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes linePulse{0%,100%{transform:scaleX(.7);opacity:.35}50%{transform:scaleX(1);opacity:1}}
+@keyframes floatDot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+.hero-title.loop-motion{animation:nameFloat 5s ease-in-out infinite}
+.role-loop{background:linear-gradient(90deg,rgba(255,255,255,.35),#fff,rgba(230,255,46,.75),rgba(255,255,255,.35));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+.loop-line{animation:linePulse 3.5s ease-in-out infinite}
+.loop-dot{animation:floatDot 2.8s ease-in-out infinite}
+.project-card .project-media{will-change:transform}
+.project-card{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.project-card:hover{transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}}
+
+@media(max-width:640px){.hero-title{line-height:0.86}}
+</style>
+</head>
+<body class="opacity-0 transition-opacity duration-700" id="top">
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-[#08080A]/80 backdrop-blur-[16px] border-b border-white/[0.06]">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-8 h-[64px] flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3 group">
+      <img src="assets/logo.png" data-site-logo alt="Portfolio logo" class="w-8 h-8 rounded-full object-cover border border-white/10">
+      <span data-site-name class="text-[13px] font-semibold tracking-[0.32em]">HUSSEIN</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#work" class="text-[11px] tracking-[0.22em] text-white/60 hover:text-white transition">WORK</a>
+      <a href="#about" class="text-[11px] tracking-[0.22em] text-white/60 hover:text-white transition">ABOUT</a>
+      <a href="#contact" class="text-[11px] tracking-[0.22em] text-white/60 hover:text-white transition">CONTACT</a>
+      <a href="#contact" class="ml-2 bg-white text-black text-[11px] tracking-[0.14em] font-semibold px-5 py-[9px] rounded-full hover:bg-accent transition">HIRE ME</a>
+    </div>
+    <button id="menuBtn" class="md:hidden w-9 h-9 rounded-full border border-white/10 flex items-center justify-center" aria-label="Menu">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5H14M2 8H14M2 11H14" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-[#08080A] px-6 py-6">
+    <div class="flex flex-col gap-5">
+      <a href="#work" class="text-sm tracking-[0.2em] text-white/70 mobile-link">WORK</a>
+      <a href="#about" class="text-sm tracking-[0.2em] text-white/70 mobile-link">ABOUT</a>
+      <a href="#contact" class="text-sm tracking-[0.2em] text-white/70 mobile-link">CONTACT</a>
+      <a href="mailto:husseinreda447@gmail.com" class="mt-2 bg-accent text-black text-center py-3 rounded-full text-sm font-semibold tracking-wide">GET IN TOUCH</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="pt-[108px] pb-8 md:pb-12 px-6 md:px-8 max-w-[1280px] mx-auto">
+  <div class="text-center max-w-[900px] mx-auto">
+    <div class="reveal inline-flex items-center gap-3 border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.03]">
+      <span class="w-2 h-2 rounded-full bg-accent animate-pulse loop-dot"></span>
+      <span class="text-[10px] tracking-[0.28em] text-white/60 font-medium">AVAILABLE FOR NEW PROJECTS — 2026</span>
+      <span class="hidden sm:inline text-[10px] tracking-[0.18em] text-white/25 ml-2">• BOOKING Q2</span>
+    </div>
+
+    <h1 class="reveal hero-title loop-motion mt-8 text-[18vw] sm:text-[16vw] md:text-[132px] lg:text-[148px] text-white">
+      <span data-site-name>HUSSEIN</span>
+    </h1>
+
+    <div class="reveal flex items-center justify-center gap-4 mt-2">
+      <div class="h-[1px] w-8 md:w-12 bg-white/15 hidden sm:block loop-line"></div>
+      <p class="text-[10px] md:text-[11px] tracking-[0.38em] text-white/55 font-medium role-loop"><span data-site-role>VIDEO EDITOR & GRAPHIC DESIGNER</span></p>
+      <div class="h-[1px] w-8 md:w-12 bg-white/15 hidden sm:block loop-line"></div>
+    </div>
+
+    <p class="reveal text-[15px] md:text-[17px] leading-relaxed text-white/55 font-light max-w-[520px] mx-auto mt-6">
+      Creating clean, engaging and impactful visual content. <span class="text-white">Focused on story, rhythm & precision.</span>
+    </p>
+
+    <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+      <a href="#work" class="w-full sm:w-auto bg-accent text-black px-8 py-[13px] rounded-full text-[12px] tracking-[0.14em] font-bold inline-flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition">
+        VIEW WORK <span class="w-5 h-5 rounded-full bg-black text-accent flex items-center justify-center text-[11px]">↗</span>
+      </a>
+      <a href="#contact" class="w-full sm:w-auto border border-white/15 bg-white/[0.04] hover:bg-white hover:text-black px-8 py-[13px] rounded-full text-[12px] tracking-[0.14em] font-semibold transition active:scale-[0.98]">
+        CONTACT ME
+      </a>
+    </div>
+
+    <div class="reveal flex items-center justify-center gap-6 mt-6 text-[11px] tracking-[0.12em] text-white/30">
+      <span class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-white/30"></span> Response in 24h</span>
+      <span class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-white/30"></span> Worldwide remote</span>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 mt-6 text-[10px] tracking-[0.18em] text-white/25">
+    <span class="border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.02]">PREMIERE PRO</span>
+    <span class="border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.02]">AFTER EFFECTS</span>
+    <span class="border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.02]">DAVINCI RESOLVE</span>
+    <span class="border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.02]">PHOTOSHOP</span>
+    <span class="border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.02]">ILLUSTRATOR</span>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="border-t border-white/[0.06] max-w-[1280px] mx-auto px-6 md:px-8 pt-12 md:pt-16 pb-10">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div class="reveal">
+      <div class="flex items-center gap-3">
+        <span class="w-6 h-[2px] bg-accent"></span>
+        <span class="text-[11px] tracking-[0.32em] text-white/40 font-medium">SELECTED WORK — 2024—2026</span>
+      </div>
+      <h2 class="hero-title text-[38px] md:text-[54px] mt-3">SELECTED WORK</h2>
+      <p class="text-sm text-white/45 mt-2 max-w-[420px]">A focused selection. Each project built around clarity, pace and impact.</p>
+    </div>
+    <div class="reveal flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+      <button data-filter="all" class="filter-btn active whitespace-nowrap bg-white text-black px-5 py-2 rounded-full text-[11px] tracking-[0.14em] font-semibold">ALL</button>
+      <button data-filter="video" class="filter-btn whitespace-nowrap border border-white/10 text-white/60 px-5 py-2 rounded-full text-[11px] tracking-[0.14em] font-medium hover:text-white hover:border-white/20 transition">VIDEO EDITING</button>
+      <button data-filter="motion" class="filter-btn whitespace-nowrap border border-white/10 text-white/60 px-5 py-2 rounded-full text-[11px] tracking-[0.14em] font-medium hover:text-white transition">MOTION</button>
+      <button data-filter="graphic" class="filter-btn whitespace-nowrap border border-white/10 text-white/60 px-5 py-2 rounded-full text-[11px] tracking-[0.14em] font-medium hover:text-white transition">GRAPHIC</button>
+    </div>
+  </div>
+
+  <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7 mt-10">
+    <div id="emptyProjects" class="md:col-span-2 rounded-[22px] border border-dashed border-white/10 bg-white/[0.02] py-16 px-6 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full border border-white/10 flex items-center justify-center text-white/40">+</div>
+      <h3 class="text-lg font-semibold mt-5">No Projects Yet</h3>
+      <p class="text-sm text-white/35 mt-2 max-w-md mx-auto">Published projects added from the owner dashboard will appear here. No demo or placeholder work is used.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="border-t border-white/[0.06] bg-[#0C0C0D]">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-8 py-14 md:py-20">
+    <div class="grid md:grid-cols-[1.05fr_1.15fr] gap-10 md:gap-16 items-start">
+      <div class="reveal">
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-[2px] bg-accent"></span>
+          <span class="text-[11px] tracking-[0.32em] text-white/40 font-medium">ABOUT</span>
+        </div>
+        <h2 class="hero-title text-[42px] md:text-[56px] mt-4 leading-[0.9]">Focused on<br><span class="text-white/30">clarity & rhythm.</span></h2>
+        <div class="hidden md:block mt-10 p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+          <div class="flex items-center gap-3">
+            <img src="assets/logo.png" data-site-logo alt="Portfolio logo" class="w-10 h-10 rounded-full object-cover border border-white/10">
+            <div>
+              <p class="text-sm font-medium" data-site-name>Hussein</p>
+              <p class="text-xs text-white/40">Remote worldwide worldwide</p>
+            </div>
+            <span class="ml-auto w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="text-[18px] md:text-[20px] leading-[1.6] font-light text-white/90">
+          I'm <span data-site-name>Hussein</span>, a <span data-site-role>Video Editor & Graphic Designer</span> focused on creating <span class="bg-accent text-black px-1.5 py-0.5 rounded font-medium">engaging visual content</span> through editing, motion graphics and design.
+        </p>
+        <p class="text-[14px] leading-relaxed text-white/45 mt-5 max-w-[560px]">
+          I work with creators, brands and agencies to turn raw footage and ideas into sharp, story-driven edits. No fluff. Just clean cuts, intentional motion, and design that holds attention.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-white/15 transition">
+            <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-black text-sm">✦</div>
+            <h4 class="text-[12px] tracking-[0.14em] font-bold mt-4">VIDEO EDITING</h4>
+            <p class="text-xs text-white/45 mt-1.5 leading-relaxed">Short-form, YouTube, commercial & doc cuts.</p>
+            <p class="text-[11px] tracking-[0.14em] text-white/25 mt-4 font-mono">PREMIERE • RESOLVE</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-white/15 transition">
+            <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center text-sm">◐</div>
+            <h4 class="text-[12px] tracking-[0.14em] font-bold mt-4">MOTION GRAPHICS</h4>
+            <p class="text-xs text-white/45 mt-1.5 leading-relaxed">Titles, idents, transitions & kinetic type.</p>
+            <p class="text-[11px] tracking-[0.14em] text-white/25 mt-4 font-mono">AFTER EFFECTS</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-white/15 transition">
+            <div class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-sm">⬢</div>
+            <h4 class="text-[12px] tracking-[0.14em] font-bold mt-4">GRAPHIC DESIGN</h4>
+            <p class="text-xs text-white/45 mt-1.5 leading-relaxed">Posters, thumbnails, identities & systems.</p>
+            <p class="text-[11px] tracking-[0.14em] text-white/25 mt-4 font-mono">PS • AI • FIGMA</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-6">
+          <span class="text-[10px] tracking-[0.16em] border border-white/10 rounded-full px-3 py-1.5 text-white/30">FAST TURNAROUND</span>
+          <span class="text-[10px] tracking-[0.16em] border border-white/10 rounded-full px-3 py-1.5 text-white/30">4K WORKFLOW</span>
+          <span class="text-[10px] tracking-[0.16em] border border-white/10 rounded-full px-3 py-1.5 text-white/30">STORY FIRST</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="border-t border-white/[0.06] max-w-[1280px] mx-auto px-6 md:px-8 py-16 md:py-24">
+  <div class="text-center max-w-[780px] mx-auto">
+    <div class="reveal inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 bg-white/[0.02]">
+      <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+      <span class="text-[11px] tracking-[0.2em] text-white/50">LET'S BUILD SOMETHING SHARP</span>
+    </div>
+    <h2 class="reveal hero-title text-[46px] md:text-[72px] mt-6 leading-[0.85]">
+      HAVE A <span class="inline-block bg-accent text-black px-2 md:px-3 py-1 rounded-[10px] rotate-[-1.2deg]">PROJECT?</span>
+    </h2>
+    <p class="reveal text-[22px] md:text-[28px] font-light tracking-tight mt-3 text-white">Let's work together.</p>
+    <p class="reveal text-sm text-white/45 mt-4 max-w-[560px] mx-auto leading-relaxed">Tell me about your video, brand or idea. I’ll reply with approach, timeline and fixed price — within 24 hours.</p>
+
+    <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+      <a href="mailto:husseinreda447@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Hussein" class="w-full sm:w-auto bg-accent text-black px-8 py-4 rounded-full text-[13px] tracking-[0.14em] font-bold inline-flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition">
+        GET IN TOUCH <span class="w-6 h-6 rounded-full bg-black text-accent flex items-center justify-center text-xs">↗</span>
+      </a>
+      <a href="#" onclick="navigator.clipboard.writeText(portfolio.email || ''); showToast('Email copied'); return false;" class="w-full sm:w-auto border border-white/10 bg-white/[0.03] hover:bg-white hover:text-black px-8 py-4 rounded-full text-[12px] tracking-[0.14em] font-semibold transition">COPY EMAIL</a>
+    </div>
+
+    <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-3 mt-10 text-left">
+      <a href="mailto:husseinreda447@gmail.com" class="group flex items-center justify-between p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white hover:text-black transition">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-white text-black group-hover:bg-black group-hover:text-white flex items-center justify-center text-sm transition">✉</span>
+          <div>
+            <p class="text-[11px] tracking-[0.16em] opacity-60">EMAIL</p>
+            <p class="text-sm font-medium" data-contact-email>husseinreda447@gmail.com</p>
+          </div>
+        </div>
+        <span class="w-7 h-7 rounded-full border border-current/15 flex items-center justify-center text-xs opacity-60 group-hover:opacity-100">↗</span>
+      </a>
+      <a href="https://www.instagram.com/ae_hussein/" target="_blank" class="group flex items-center justify-between p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white hover:text-black transition">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-white text-black group-hover:bg-black group-hover:text-white flex items-center justify-center text-sm transition">◎</span>
+          <div>
+            <p class="text-[11px] tracking-[0.16em] opacity-60">INSTAGRAM</p>
+            <p class="text-sm font-medium" data-contact-instagram>@ae_hussein</p>
+          </div>
+        </div>
+        <span class="w-7 h-7 rounded-full border border-current/15 flex items-center justify-center text-xs opacity-60">↗</span>
+      </a>
+      <a href="https://wa.me/201156262423" target="_blank" class="group flex items-center justify-between p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white hover:text-black transition">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center text-sm">◈</span>
+          <div>
+            <p class="text-[11px] tracking-[0.16em] opacity-60">WHATSAPP</p>
+            <p class="text-sm font-medium" data-contact-whatsapp>+20 115 626 2423</p>
+          </div>
+        </div>
+        <span class="w-7 h-7 rounded-full border border-black/10 flex items-center justify-center text-xs opacity-60">↗</span>
+      </a>
+    </div>
+
+    <p class="reveal text-[11px] tracking-[0.16em] text-white/25 mt-6">Avg. reply time: 3 hours • Available for retainer & one-off projects</p>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/[0.06] bg-[#050507]">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-6">
+      <span class="text-[13px] font-bold tracking-[0.28em] flex items-center gap-2"><img src="assets/logo.png" data-site-logo alt="Portfolio logo" class="w-7 h-7 rounded-full object-cover border border-white/10"> <span data-site-name>HUSSEIN</span></span>
+      <span class="hidden md:inline text-xs text-white/30 tracking-wide" data-site-role>Video Editor & Graphic Designer</span>
+      <span class="hidden md:inline text-white/10">|</span>
+      <span class="hidden md:inline text-xs text-white/25">Remote worldwide</span>
+    </div>
+    <div class="flex items-center gap-6 text-[11px] tracking-[0.14em] text-white/30">
+      <span>© <span data-site-year>2026</span> <span data-site-name>HUSSEIN</span></span>
+      <a href="#top" class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition" aria-label="Back to top">↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div id="projectModal" class="fixed inset-0 z-[70] hidden">
+  <div id="modalBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-[6px]"></div>
+  <div class="relative max-w-[920px] mx-auto my-6 md:my-10 bg-[#111113] border border-white/10 rounded-[22px] overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.6)] max-h-[90vh] overflow-y-auto">
+    <button id="closeModal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-black flex items-center justify-center z-10 hover:bg-accent transition">✕</button>
+    <div class="aspect-[16/9] overflow-hidden bg-black">
+      <img id="modalImg" src="" alt="" class="hidden w-full h-full object-cover">
+      <video id="modalVideo" src="" controls playsinline class="hidden w-full h-full object-contain"></video>
+    </div>
+    <div class="p-6 md:p-8">
+      <p id="modalCat" class="text-[11px] tracking-[0.2em] text-white/40"></p>
+      <h3 id="modalTitle" class="text-[22px] md:text-[28px] font-semibold mt-2 tracking-tight"></h3>
+      <p id="modalDesc" class="text-sm leading-relaxed text-white/50 mt-3"></p>
+      <div class="flex flex-wrap gap-2 mt-6">
+        <span class="text-xs border border-white/10 rounded-full px-3 py-1.5 text-white/40">Premiere Pro</span>
+        <span class="text-xs border border-white/10 rounded-full px-3 py-1.5 text-white/40">After Effects</span>
+        <span class="text-xs border border-white/10 rounded-full px-3 py-1.5 text-white/40">DaVinci</span>
+      </div>
+      <div class="flex gap-3 mt-6">
+        <a href="#contact" onclick="closeModalFunc()" class="bg-accent text-black px-6 py-3 rounded-full text-xs tracking-[0.14em] font-bold">START SIMILAR PROJECT</a>
+        <button onclick="closeModalFunc()" class="border border-white/10 px-6 py-3 rounded-full text-xs tracking-[0.14em] font-semibold">CLOSE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white text-black px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide shadow-xl translate-y-20 opacity-0 transition duration-300 pointer-events-none z-[80]">Email copied</div>
+
+<script type="module" src="./src/index.js"></script>
+
+</body>
+</html>

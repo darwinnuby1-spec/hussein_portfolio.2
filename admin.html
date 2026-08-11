@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hussein — Owner Dashboard</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#08080a;color:#fff;font-family:Inter,system-ui,sans-serif;padding:16px}
+main{max-width:1100px;margin:auto}.card{background:#111114;border:1px solid #25252a;border-radius:22px;padding:20px;margin-bottom:14px}h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:#9b9ba3;line-height:1.6}.muted{color:#777782;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+label{display:block;font-size:10px;color:#aaaab2;margin:12px 0 6px;letter-spacing:.12em}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;background:#09090b;color:#fff;border:1px solid #2b2b31;border-radius:11px;padding:11px}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer;background:#e6ff2e;color:#000}.secondary{background:#1c1c21;color:#fff;border:1px solid #303038}.danger{background:#35191d;color:#ff9da5;border:1px solid #55252c}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.status{min-height:20px;color:#b8ff4a;font-size:12px}
+#app{display:none}.login{max-width:480px;margin:8vh auto}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.tabs .active{background:#e6ff2e;color:#000}.hidden{display:none!important}
+video{width:100%;max-height:430px;background:#000;border-radius:13px;margin-top:10px}.preview{display:flex;gap:12px;flex-wrap:wrap}.preview img{width:180px;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:13px;border:1px solid #2b2b31}.items{display:grid;gap:10px}.item{display:grid;grid-template-columns:130px 1fr auto;gap:14px;align-items:center;border:1px solid #27272c;border-radius:15px;padding:12px;background:#0d0d10}.item img{width:130px;height:82px;object-fit:cover;border-radius:9px}.item h3{margin:0 0 5px;font-size:15px}.item .meta{font-size:11px;color:#777782}.item-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.item-actions button{padding:8px 11px;font-size:11px}
+@media(max-width:760px){body{padding:10px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.item{grid-template-columns:90px 1fr}.item img{width:90px;height:65px}.item-actions{grid-column:1/-1;justify-content:flex-start}.login{margin:4vh auto}}
+</style>
+</head>
+<body>
+<main>
+<section id="login" class="login card">
+  <h1>Owner Dashboard</h1>
+  <p>دي لوحة التحكم الخاصة بمنشئ الموقع فقط. الزوار لا يقدرون على التعديل من الموقع العام.</p>
+  <div class="tabs"><button id="loginTab" class="active">تسجيل الدخول</button><button id="signupTab" class="secondary">إنشاء حساب المالك</button></div>
+  <label>EMAIL</label><input id="authEmail" type="email" value="husseinreda447@gmail.com" autocomplete="email">
+  <label>PASSWORD</label><input id="authPassword" type="password" placeholder="••••••••" autocomplete="current-password">
+  <div class="actions"><button id="authBtn">دخول</button></div>
+  <div id="authMsg" class="status"></div>
+  <p class="muted">لأول مرة فقط: اختر «إنشاء حساب المالك». استخدم نفس الإيميل المحدد في إعدادات قاعدة البيانات.</p>
+</section>
+
+<section id="app">
+<div class="top">
+  <div><h1>Hussein — Owner Dashboard</h1><p style="margin:4px 0">إضافة، تعديل، حذف، ورفع أعمالك من حسابك فقط.</p></div>
+  <div class="actions"><a href="index.html" style="color:#fff;text-decoration:none;border:1px solid #303038;padding:9px 13px;border-radius:999px;font-size:12px">الموقع</a><button id="logout" class="secondary">تسجيل خروج</button></div>
+</div>
+
+<div class="card">
+<h2>بيانات الموقع</h2>
+<div class="grid">
+<div><label>NAME</label><input id="sName"></div><div><label>ROLE</label><input id="sRole"></div>
+<div><label>EMAIL</label><input id="sEmail" type="email"></div><div><label>WHATSAPP</label><input id="sWhatsApp"></div>
+<div class="full"><label>INSTAGRAM</label><input id="sInstagram"></div>
+<div><label>LOGO</label><input id="sLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="preview"><img id="logoPreview" src="assets/logo.png"></div>
+</div>
+<div class="actions"><button id="saveSettings">حفظ إعدادات الموقع</button></div><div id="settingsMsg" class="status"></div>
+</div>
+
+<div class="card">
+<h2 id="formTitle">إضافة مشروع جديد</h2>
+<div class="grid">
+<div class="full"><label>VIDEO OR IMAGE</label><input id="media" type="file" accept="video/*,image/png,image/jpeg,image/webp"></div>
+<div class="full" id="videoBox" hidden>
+  <video id="vid" controls playsinline></video>
+  <label>اختار Frame للـ Cover</label>
+  <input id="range" type="range" min="0" max="0" step=".01" value="0">
+  <div class="actions"><button id="capture">استخدام الـFrame الحالي كـCover</button></div>
+</div>
+<div class="full"><img id="existingMediaPreview" class="preview-image hidden" alt="Media preview" style="width:180px;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:13px;border:1px solid #2b2b31;margin-top:10px"></div>
+<div class="full"><img id="coverPreview" class="preview-image hidden" alt="Cover preview" style="width:180px;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:13px;border:1px solid #2b2b31;margin-top:10px"></div>
+<div class="full"><label>CUSTOM COVER — اختياري</label><input id="cover" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div><label>PROJECT TITLE</label><input id="title" placeholder="اسم المشروع"></div>
+<div><label>YEAR</label><input id="year" value="2026"></div>
+<div><label>CATEGORY</label><select id="category"><option value="video">Video Editing</option><option value="motion">Motion Graphics</option><option value="graphic">Graphic Design</option></select></div>
+<div><label>LABEL</label><input id="cat" placeholder="VIDEO EDITING • REELS"></div>
+<div class="full"><label>DESCRIPTION</label><textarea id="desc"></textarea></div>
+<div><label>STATUS</label><select id="published"><option value="true">Published</option><option value="false">Draft</option></select></div>
+<div><label>SORT ORDER</label><input id="sortOrder" type="number" value="0" step="1"></div>
+</div>
+<div class="actions"><button id="saveProject">حفظ المشروع</button><button id="cancelEdit" class="secondary hidden">إلغاء التعديل</button></div>
+<div id="projectMsg" class="status"></div>
+</div>
+
+<div class="card">
+<h2>مشاريع الموقع</h2>
+<div id="projects" class="items"></div>
+</div>
+</section>
+</main>
+
+<script type="module" src="./src/admin.js"></script>
+</body>
+</html>
